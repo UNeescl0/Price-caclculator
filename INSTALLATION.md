@@ -107,14 +107,14 @@ Ne jamais publier cette clé sur GitHub.
 Remplacer le lien par le lien réel de ton dépôt GitHub :
 
 ```bash
-git clone https://github.com/USERNAME/smartprice-energy.git
+git clone https://github.com/USERNAME/Price-caclculator.git
 cd smartprice-energy
 ```
 
 Exemple :
 
 ```bash
-git clone https://github.com/ton-compte/smartprice-energy.git
+git clone https://github.com/ton-compte/Price-caclculator.git
 cd smartprice-energy
 ```
 
