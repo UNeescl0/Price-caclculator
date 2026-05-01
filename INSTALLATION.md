@@ -5,7 +5,7 @@ Ce fichier explique comment installer et lancer le projet **SmartPrice Energy** 
 Le projet contient généralement deux parties :
 
 ```text
-smartprice-energy/
+Price-caclculator/
 ├── backend/     # API Node.js / Express + MySQL + OpenRouter/OpenAI
 └── frontend/    # Interface React
 ```
@@ -108,14 +108,14 @@ Remplacer le lien par le lien réel de ton dépôt GitHub :
 
 ```bash
 git clone https://github.com/USERNAME/Price-caclculator.git
-cd smartprice-energy
+cd Price-caclculator
 ```
 
 Exemple :
 
 ```bash
-git clone https://github.com/ton-compte/Price-caclculator.git
-cd smartprice-energy
+git clone https://github.com/UNeescl0/Price-caclculator.git
+cd Price-caclculator
 ```
 
 ---
@@ -125,7 +125,7 @@ cd smartprice-energy
 Après téléchargement, la structure doit ressembler à ceci :
 
 ```text
-smartprice-energy/
+Price-caclculator/
 │
 ├── backend/
 │   ├── config/
@@ -411,14 +411,14 @@ Il faut deux terminaux ouverts.
 ### Terminal 1 — Backend
 
 ```bash
-cd smartprice-energy/backend
+cd Price-caclculator/backend
 npm run dev
 ```
 
 ### Terminal 2 — Frontend
 
 ```bash
-cd smartprice-energy/frontend
+cd Price-caclculator/frontend
 npm start
 ```
 
@@ -674,14 +674,14 @@ Après installation, chaque fois que tu veux lancer le projet :
 ### Backend
 
 ```bash
-cd smartprice-energy/backend
+cd Price-caclculator/backend
 npm run dev
 ```
 
 ### Frontend
 
 ```bash
-cd smartprice-energy/frontend
+cd Price-caclculator/frontend
 npm start
 ```
 
@@ -693,7 +693,117 @@ http://localhost:3000
 
 ---
 
-## 14. Notes importantes
+## 14. Faire des modifications après un push
+
+Après avoir envoyé le projet sur GitHub, tu peux toujours modifier ton projet localement puis envoyer les changements.
+
+Le cycle normal est :
+
+```text
+modifier les fichiers -> git status -> git add -> git commit -> git push
+```
+
+### 14.1 Modifier un fichier
+
+Exemple : tu modifies un fichier dans VS Code :
+
+```text
+frontend/src/pages/CommercialPage.jsx
+```
+
+ou :
+
+```text
+INSTALLATION.md
+```
+
+### 14.2 Vérifier les fichiers modifiés
+
+Dans le dossier principal du projet :
+
+```bash
+git status
+```
+
+### 14.3 Ajouter les modifications
+
+Pour ajouter tous les fichiers modifiés :
+
+```bash
+git add .
+```
+
+Ou ajouter seulement un fichier précis :
+
+```bash
+git add INSTALLATION.md
+```
+
+### 14.4 Créer un nouveau commit
+
+Exemple :
+
+```bash
+git commit -m "Update installation guide"
+```
+
+Autres exemples de messages de commit :
+
+```bash
+git commit -m "Fix frontend commercial page"
+git commit -m "Add risk provision option"
+git commit -m "Update backend commercial calculation"
+git commit -m "Improve README documentation"
+```
+
+### 14.5 Envoyer les modifications vers GitHub
+
+```bash
+git push origin main
+```
+
+### 14.6 Commandes complètes après chaque modification
+
+```bash
+git status
+git add .
+git commit -m "Describe your changes"
+git push origin main
+```
+
+### 14.7 Si GitHub contient déjà des changements
+
+Si tu as modifié un fichier directement sur GitHub, récupère d'abord les changements :
+
+```bash
+git pull origin main
+```
+
+Puis refais :
+
+```bash
+git add .
+git commit -m "Update project"
+git push origin main
+```
+
+### 14.8 Si tu as publié un fichier `.env` par erreur
+
+Si un fichier secret a été ajouté par erreur, retire-le du suivi Git :
+
+```bash
+git rm --cached backend/.env
+git rm --cached frontend/.env
+git commit -m "Remove env files from repository"
+git push origin main
+```
+
+Ensuite, change ta clé API OpenRouter, car une clé publiée sur GitHub doit être considérée comme compromise.
+
+
+---
+
+## 15. Notes importantes
 
 - L'IA donne une estimation, pas un prix officiel.
 - Les prix peuvent varier selon le pays, le fournisseur, la marque, la quantité et la disponibilité.
